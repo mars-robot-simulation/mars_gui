@@ -34,10 +34,6 @@ include_directories(${PKGCONFIG_INCLUDE_DIRS})
 link_directories(${PKGCONFIG_LIBRARY_DIRS})
 add_definitions(${PKGCONFIG_CFLAGS_OTHER})  #not the ones starting with -I
 
-find_package(OpenSceneGraph REQUIRED osgManipulator osgViewer osgFX osgShadow osgParticle osgTerrain osgDB osgGA osgText osgUtil)
-include_directories(${OPENSCENEGRAPH_INCLUDE_DIRS})
-link_directories(${OPENSCENEGRAPH_LIBRARY_DIRS})
-
 setup_qt()
 if (${USE_QT5})
   QT5_ADD_RESOURCES(MARSGuiResources resources/mars.qrc)
@@ -184,7 +180,6 @@ IF(APPLE)
                         ${PKGCONFIG_LIBRARIES}
                         ${OPENCV_LIBRARIES}
                         ${WIN_LIBS}
-                        ${OPENSCENEGRAPH_LIBRARIES}
                        -L/opt/local/lib opencv_core opencv_highgui
   )
 ELSE(APPLE)
@@ -195,7 +190,6 @@ ELSE(APPLE)
                         ${PKGCONFIG_LIBRARIES} ${PKGCONFIG_LDFLAGS_OTHER}
                         ${OPENCV_LIBRARIES}
                         ${WIN_LIBS}
-                        ${OPENSCENEGRAPH_LIBRARIES}
   )
 ENDIF(APPLE)
 

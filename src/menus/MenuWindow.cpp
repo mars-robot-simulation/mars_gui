@@ -4,7 +4,6 @@
 
 #include "MenuWindow.h"
 
-#include <osgDB/WriteFile>
 #include <vector>
 
 #include <main_gui/GuiInterface.h>
